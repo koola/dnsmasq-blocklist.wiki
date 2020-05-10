@@ -41,9 +41,9 @@ To ensure the changes are persistent, update the EdgeRouter config per the follo
 This ensures that dnsmasq and cron settings persist, even after an OS update or config restore.
 
 ### Task scheduler configuration
-To keep the blocklist up-to-date, you should add a cronjob which runs the script every day at 00:00:
+To keep the blocklist up-to-date, you should add a cronjob which runs the script every day at 00:30:
 
 ```shell
-set system task-scheduler task update-blocklist crontab-spec "0 0 * * *"
+set system task-scheduler task update-blocklist crontab-spec "30 0 * * *"
 set system task-scheduler task update-blocklist executable path /config/user-data/dnsmasq-blocklist.sh 
 ```
